@@ -10,7 +10,7 @@ export const DEMO_ME: Me = {
   permissions: [
     'user.manage', 'role.manage', 'event.read', 'event.create', 'event.update', 'event.publish', 'event.close', 'event.cancel',
     'event.delete_draft', 'ticketing.manage', 'order.read', 'finance.view', 'sale.create', 'sale.read_all', 'ticket.cancel',
-    'dashboard.view'
+    'payment.verify', 'dashboard.view'
   ],
   eventPermissions: {}
 };

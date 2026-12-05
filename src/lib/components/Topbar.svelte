@@ -6,12 +6,14 @@
   import { role } from '$lib/utils/labels';
   import { initials } from '$lib/utils/format';
   import { signOut } from '$lib/auth/auth.svelte';
+  import { paymentQueue } from '$lib/stores/paymentQueue.svelte';
 
-  interface NavItem { href: string; label: string; show: boolean }
+  interface NavItem { href: string; label: string; show: boolean; badge?: number | null }
   const items = $derived<NavItem[]>([
     { href: '/', label: 'Tableau de bord', show: session.can('dashboard.view') || session.can('event.read') },
     { href: '/evenements', label: 'Événements', show: session.can('event.read') },
     { href: '/vente-physique', label: 'Vente physique', show: session.can('sale.create') },
+    { href: '/paiements-a-verifier', label: 'Paiements à vérifier', show: session.can('payment.verify'), badge: paymentQueue.count },
     { href: '/membres', label: 'Membres', show: session.can('user.manage') }
   ].filter((i) => i.show));
 
@@ -24,6 +26,15 @@
     page.url.pathname; // referme les menus à chaque navigation
     menuOpen = false;
     userOpen = false;
+  });
+
+  // Pastille des paiements à vérifier : rechargée à chaque navigation (au plus toutes les 20 s) puis chaque minute.
+  $effect(() => {
+    if (!session.can('payment.verify')) return;
+    page.url.pathname;
+    void paymentQueue.refresh();
+    const t = setInterval(() => { if (!document.hidden) void paymentQueue.refresh(true); }, 60_000);
+    return () => clearInterval(t);
   });
 
   const primaryRole = $derived(role(session.roleCodes[0]).label);
@@ -40,7 +51,7 @@
 
     <nav class="nl" aria-label="Navigation principale">
       {#each items as i (i.href)}
-        <a class="nv" class:on={isActive(i.href)} href={i.href} aria-current={isActive(i.href) ? 'page' : undefined}>{i.label}</a>
+        <a class="nv" class:on={isActive(i.href)} href={i.href} aria-current={isActive(i.href) ? 'page' : undefined}>{i.label}{#if i.badge}<span class="cnt" aria-hidden="true">{i.badge}</span><span class="vh"> ({i.badge} en attente)</span>{/if}</a>
       {/each}
     </nav>
 
@@ -63,7 +74,7 @@
   {#if menuOpen}
     <nav class="mp" aria-label="Navigation mobile">
       {#each items as i (i.href)}
-        <a class="nv" class:on={isActive(i.href)} href={i.href}>{i.label}</a>
+        <a class="nv" class:on={isActive(i.href)} href={i.href}>{i.label}{#if i.badge}<span class="cnt" aria-hidden="true">{i.badge}</span><span class="vh"> ({i.badge} en attente)</span>{/if}</a>
       {/each}
     </nav>
   {/if}
@@ -77,6 +88,7 @@
   @media (prefers-color-scheme: dark) { .logo { background: none; padding: 0; border-radius: 0; } }
   .nl { display: flex; gap: 4px; align-items: center; }
   .nv { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: var(--radius); color: var(--mut); font: 600 15px var(--font); text-decoration: none; position: relative; }
+  .cnt { margin-left: 8px; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 99px; background: var(--err); color: #fff; font: 800 12px var(--font); display: inline-grid; place-items: center; }
   .nv:hover { background: var(--soft); color: var(--ink); }
   .nv.on { color: var(--ink); font-weight: 800; }
   .nv.on::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: -10px; height: 3px; border-radius: 2px; background: var(--ink); }

@@ -8,6 +8,12 @@ export function formatXof(n: number | null | undefined): string {
   return nf.format(n).replace(/[  ]/g, ' ') + ' XOF';
 }
 
+/** 6225 → « 6 225 FCFA » (espaces insécables) : montants des paiements par dépôt. */
+export function formatFcfa(n: number | null | undefined): string {
+  if (n === null || n === undefined) return '—';
+  return nf.format(n).replace(/[\u202f\u00a0]/g, '\u00a0') + '\u00a0FCFA';
+}
+
 export const formatNumber = (n: number) => nf.format(n);
 
 const tz = { timeZone: TIMEZONE } as const;

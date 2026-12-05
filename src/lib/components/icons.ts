@@ -1,5 +1,6 @@
 // Icônes extraites de la maquette (viewBox 24x24). Les icônes "k*" sont pleines (KPI), les autres en contour.
 export const ICONS: Record<string, string> = {
+  "image": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\"/><circle cx=\"9\" cy=\"10\" r=\"1.6\"/><path d=\"M4 17l5-4.5 4 3.5 3-2.5 4 3.5\"/>",
   "close": "<path d=\"M6 6l12 12M18 6L6 18\"/>",
   "copy": "<rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/>",
   "download": "<path d=\"M12 4v12M7 11l5 5 5-5M5 20h14\"/>",

@@ -1,7 +1,7 @@
 import { api, unwrap, type Schemas } from '$lib/api/client';
 import { ApiError } from '$lib/api/errors';
 
-export type FileKind = 'pdf' | 'image' | 'share';
+export type FileKind = 'pdf' | 'image'; // `share` supprimé du contrat en 0.13.0
 export type TicketFile = Schemas['TicketFile'];
 
 const wait = (ms: number, signal?: AbortSignal) =>

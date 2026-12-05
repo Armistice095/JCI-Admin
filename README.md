@@ -38,6 +38,13 @@ contrat/         openapi.yaml, GUIDE_FRONTEND.md, CHANGELOG.md (v0.2.0)
 - Données dont la route n'existe pas encore (guide §9) : bloc `ComingSoon`, jamais de chiffres recalculés côté client.
 - Aucun `{@html}` sur des données de l'API.
 
+## Paiements à vérifier (contrat 0.14.0, permission `payment.verify`)
+
+Menu « Paiements à vérifier » (administrateur, président local) avec pastille = `meta.statusCounts.AWAITING_VERIFICATION` (`stores/paymentQueue.svelte.ts`).
+- `/paiements-a-verifier` : onglets À vérifier / Confirmés / Rejetés / Tous, recherche, filtre événement ; lignes de plus de 2 h mises en évidence.
+- `/paiements-a-verifier/[paymentId]` : capture + texte du SMS à gauche, montant attendu en grand à droite, avertissements, **Confirmer** (case obligatoire, montant reçu facultatif) et **Rejeter** (motif obligatoire, lu par le client). Le lien de la capture expire après 10 min : la fiche se recharge toute seule (8 min, ou si l'image échoue).
+- Montants affichés « 6 225 FCFA » (`formatFcfa`) ; le reste de l'application garde « XOF ».
+
 ## Feuille de route
 1. ✅ Socle
 2. ✅ Authentification

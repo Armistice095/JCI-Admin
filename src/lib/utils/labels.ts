@@ -26,6 +26,7 @@ const ORDER_STATUS: Record<Schemas['OrderStatus'], Label> = {
   PAID: { label: 'Payée', tone: 'ok' },
   PENDING_PAYMENT: { label: 'En attente', tone: 'wait' },
   PAYMENT_IN_PROGRESS: { label: 'En attente', tone: 'wait' },
+  AWAITING_VERIFICATION: { label: 'À vérifier', tone: 'wait' },
   FAILED: { label: 'Échouée', tone: 'err' },
   EXPIRED: { label: 'Expirée', tone: 'neutral' },
   REFUNDED: { label: 'Remboursée', tone: 'info' },
@@ -35,6 +36,7 @@ const ORDER_STATUS: Record<Schemas['OrderStatus'], Label> = {
 const PAYMENT_METHOD: Record<Schemas['PaymentMethod'], Label> = {
   MOBILE_MONEY_MTN: { label: 'Mobile Money (MTN)', tone: 'neutral' },
   MOBILE_MONEY_MOOV: { label: 'Mobile Money (Moov)', tone: 'neutral' },
+  MOBILE_MONEY_CELTIIS: { label: 'Mobile Money (Celtiis)', tone: 'neutral' },
   MOBILE_MONEY_OTHER: { label: 'Mobile Money', tone: 'neutral' },
   MOBILE_MONEY_DIRECT: { label: 'Mobile Money direct', tone: 'neutral' },
   CARD: { label: 'Carte bancaire', tone: 'neutral' },
@@ -49,6 +51,7 @@ const TICKET_STATUS: Record<Schemas['TicketStatus'], Label> = {
 };
 const PAYMENT_STATUS: Record<Schemas['PaymentStatus'], Label> = {
   PENDING: { label: 'En attente', tone: 'wait' },
+  AWAITING_VERIFICATION: { label: 'À vérifier', tone: 'wait' },
   PAID: { label: 'Payé', tone: 'ok' },
   FAILED: { label: 'Échoué', tone: 'err' },
   EXPIRED: { label: 'Expiré', tone: 'neutral' },
@@ -106,5 +109,7 @@ export const presence = (v?: string | null) => pick(PRESENCE, v);
 export const emailDelivery = (v?: string | null) => pick(EMAIL_DELIVERY, v);
 export const availability = (v?: string | null) => pick(AVAILABILITY, v);
 export const role = (v?: string | null) => pick(ROLE, v);
+/** Réseau Mobile Money d'un dépôt (peut être absent). */
+export const momoNetwork = (v?: string | null) => (v === 'MTN' ? 'MTN' : v === 'MOOV' ? 'Moov' : v === 'CELTIIS' ? 'Celtiis' : '—');
 export const eventCategoryLabel = (v: string) => EVENT_CATEGORY[v as Schemas['EventCategory']] ?? v;
 export const EVENT_CATEGORIES = Object.entries(EVENT_CATEGORY).map(([value, label]) => ({ value, label }));
